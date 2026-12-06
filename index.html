@@ -15,8 +15,8 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/dmsans.woff" as="font" type="font/woff" crossorigin>
 <script src="/landing.js?v=43"></script>
-<link rel="stylesheet" href="/home.css?v=60">
-<script defer src="/home.js?v=60"></script>
+<link rel="stylesheet" href="/home.css?v=61">
+<script defer src="/home.js?v=61"></script>
 <script defer src="/growth.js?v=45"></script>
 </head>
 <body>
@@ -30,7 +30,6 @@
     </a>
     <nav aria-label="Sayfa menüsü">
       <a href="#ozellikler">Özellikler</a>
-      <a href="#nasil">Nasıl çalışır</a>
       <a href="#araclar">Ücretsiz araçlar</a>
       <a href="#sss">SSS</a>
     </nav>
@@ -42,13 +41,13 @@
 
 <section class="hero wrap">
   <div class="hero-copy">
-    <h1>Denemeni gir.<br>Bugün ne çalışacağını bil.</h1>
-    <p class="lead">ÖğrenciOS netlerini, yanlışlarını ve müsait süreni okuyup sana günlük bir çalışma rotası çıkarır. TYT, AYT ve YDT hazırlığın tek bir yerde.</p>
+    <h1>Denemeni gir, bugün ne çalışacağını söyleyelim</h1>
+    <p class="lead">Netlerine, yanlış yaptığın konulara ve günde kaç saatin olduğuna bakıp o günün listesini çıkarıyor. TYT, AYT ve YDT için.</p>
     <div class="actions">
       <a class="btn btn-primary" href="/app.html#account">Ücretsiz başla</a>
-      <a class="btn btn-ghost" href="#ozellikler">Neler var?</a>
+      <a class="btn btn-ghost" href="#ozellikler">İçinde neler var</a>
     </div>
-    <p class="fine">Google hesabınla giriş yaparsın. Kart istemiyoruz.</p>
+    <p class="fine">Google hesabınla giriliyor, ücreti yok.</p>
   </div>
 
   <div class="sheet-wrap">
@@ -56,7 +55,7 @@
       <div class="sheet-head">
         <div>
           <h2 id="sheet-title">TYT Türkçe denemesi</h2>
-          <p>Şıklara dokun, netin ve bugünkü planın anında değişsin.</p>
+          <p>Şıkları değiştirip dene, net ve liste ona göre değişiyor.</p>
         </div>
         <button class="sheet-reset" type="button" id="sheet-reset">Baştan oynat</button>
       </div>
@@ -74,7 +73,7 @@
           </dl>
           <p class="rule">4 yanlış 1 doğruyu götürür.</p>
           <div class="route">
-            <h3>Bugünkü rotan</h3>
+            <h3>Bugün çalışılacaklar</h3>
             <ol id="route"></ol>
           </div>
         </div>
@@ -85,15 +84,14 @@
 
 <section class="sec wrap" id="ozellikler">
   <div class="sec-head">
-    <h2>Çalışma programından yanlış defterine kadar her şey burada.</h2>
-    <p>Defter, tablo ve uygulama arasında gidip gelme. Planın, sayacın, netlerin ve tekrarların birbirini görsün.</p>
+    <h2>İçinde neler var</h2>
   </div>
 
   <div class="bento">
     <article class="tile tile-coach">
       <div class="tile-text">
         <h3>Akıllı Koç</h3>
-        <p>Hedefin, deneme sonuçların, konu hataların ve müsait sürenle sana haftalık plan çıkarır. Bir gün aksarsa planı yeniden dağıtır.</p>
+        <p>Hedef netini, son denemelerini ve hangi konularda yanlış yaptığını biliyor. Bunlara göre haftanın planını yapıyor. Salı günü hiç çalışamadıysan o günün işlerini sonraki günlere kaydırıyor.</p>
         <a class="link" href="/app.html#coach">Koçu aç</a>
       </div>
       <div class="week" aria-hidden="true">
@@ -109,27 +107,27 @@
 
     <article class="tile">
       <h3>Deneme ve net analizi</h3>
-      <p>TYT, AYT ve YDT sonuçlarını kaydet. Hangi derste yükseldiğini, hangisinde takıldığını gör.</p>
+      <p>Her denemeden sonra ders ders netlerini giriyorsun. Grafikte hangi dersin yükseldiği, hangisinin yerinde saydığı görünüyor.</p>
       <a class="link" href="/app.html#studio">Gelişimi incele</a>
     </article>
     <article class="tile">
-      <h3>Aksayan planı toparla</h3>
-      <p>Yetişmeyen görevleri kapasiteni aşmadan sonraki günlere dağıt. Tamamladıkların yerinde kalır.</p>
+      <h3>Plan kurtarma</h3>
+      <p>Birkaç gün geride kaldıysan yetişmeyen görevleri sonraki günlere dağıtıyor, günlük süreni aşmadan.</p>
       <a class="link" href="/app.html#tasks">Planı aç</a>
     </article>
     <article class="tile">
-      <h3>Akıllı tekrar</h3>
-      <p>Yanlış yaptığın soruyu kaydet, ne kadar iyi hatırladığını işaretle. Tekrar günü kendiliğinden gelir.</p>
+      <h3>Yanlış defteri</h3>
+      <p>Yanlış yaptığın soruyu kaydediyorsun. Ne zaman tekrar bakman gerektiğini uygulama hatırlatıyor.</p>
       <a class="link" href="/app.html#review">Tekrarları aç</a>
     </article>
     <article class="tile">
       <h3>Odak sayacı</h3>
-      <p>Pomodoro ya da serbest süre. Hangi derse gerçekte kaç saat verdiğini gör.</p>
+      <p>Pomodoro ya da serbest süre tutabilirsin. Hafta sonunda hangi derse gerçekte kaç saat ayırdığın çıkıyor.</p>
       <a class="link" href="/app.html#focus">Sayacı aç</a>
     </article>
     <article class="tile">
       <h3>Gelişim merkezi</h3>
-      <p>Haftalık çalışma raporun, net grafiğin ve sıradaki konu önceliklerin tek ekranda.</p>
+      <p>Haftalık rapor ve net grafiği burada. PDF olarak kaydedip öğretmenine de gösterebilirsin.</p>
       <a class="link" href="/app.html#studio">Raporu aç</a>
     </article>
   </div>
@@ -137,8 +135,7 @@
 
 <section class="sec wrap screens">
   <div class="sec-head">
-    <h2>Uygulamanın içinden.</h2>
-    <p>Gerçek arayüz, örnek kayıtlarla. Kendi çalışmaların böyle görünecek.</p>
+    <h2>Ekranlardan ikisi</h2>
   </div>
   <div class="tabs" role="tablist" aria-label="Ekran seç">
     <button role="tab" id="tab-studio" aria-controls="panel-studio" aria-selected="true" type="button">Gelişim merkezi</button>
@@ -158,72 +155,27 @@
   </div>
 </section>
 
-<section class="sec wrap" id="nasil">
-  <div class="sec-head">
-    <h2>Başlamak iki dakika sürer.</h2>
-    <p>Ödeme bilgisi yok, kurulum yok. Tarayıcıdan açıp kullanırsın.</p>
-  </div>
-  <ol class="steps">
-    <li>
-      <span class="step-n">1</span>
-      <h3>Google ile giriş yap</h3>
-      <p>Hesabın oluşur. İstersen kayıtların buluta eşitlenir, telefonda ve bilgisayarda aynı kalır.</p>
-    </li>
-    <li>
-      <span class="step-n">2</span>
-      <h3>Hedefini belirle</h3>
-      <p>Alanını, şu anki netlerini, hedefini ve günde kaç saat ayırabildiğini seç. Konu listen hazır gelir.</p>
-    </li>
-    <li>
-      <span class="step-n">3</span>
-      <h3>Çalışmaya başla</h3>
-      <p>Günün görevlerini yap, denemelerini gir. Koç her hafta rotanı yeniler.</p>
-    </li>
-  </ol>
-</section>
 
 <section class="sec wrap" id="araclar">
   <div class="sec-head">
-    <h2>Hesap açmadan dene.</h2>
-    <p>Bu üç araç giriş yapmadan çalışır.</p>
+    <h2>Giriş yapmadan kullanabileceklerin</h2>
   </div>
   <ul class="tools">
-    <li><a href="/tyt-ayt-net-hesaplama.html"><span><b>TYT, AYT ve YDT net hesaplama</b><small>Doğru ve yanlışlarını gir, ders ders netini gör.</small></span><span class="go" aria-hidden="true"></span></a></li>
-    <li><a href="/yks-calisma-programi.html"><span><b>YKS çalışma programı oluşturucu</b><small>Günlük süren ve derslerine göre molalı haftalık plan.</small></span><span class="go" aria-hidden="true"></span></a></li>
-    <li><a href="/yks-konu-listesi.html"><span><b>TYT ve AYT konu listesi</b><small>Alanına göre konuları bul, bitirdiklerini işaretle.</small></span><span class="go" aria-hidden="true"></span></a></li>
+    <li><a href="/tyt-ayt-net-hesaplama.html"><span><b>TYT, AYT ve YDT net hesaplama</b><small>Doğru ve yanlış sayını gir, ders ders netini hesaplasın.</small></span><span class="go" aria-hidden="true"></span></a></li>
+    <li><a href="/yks-calisma-programi.html"><span><b>YKS çalışma programı oluşturucu</b><small>Kaç saatin var, hangi dersler; molalı bir haftalık program çıkarıyor.</small></span><span class="go" aria-hidden="true"></span></a></li>
+    <li><a href="/yks-konu-listesi.html"><span><b>TYT ve AYT konu listesi</b><small>Alanına göre bütün konular, bitirdiklerini işaretleyebiliyorsun.</small></span><span class="go" aria-hidden="true"></span></a></li>
   </ul>
 </section>
 
-<section class="sec wrap free" id="ucretsiz">
-  <div class="free-in">
-    <div>
-      <h2>Hepsi ücretsiz.</h2>
-      <p>Kart yok, deneme süresi yok, sonradan gelen ücret yok. Giriş yapan herkes Akıllı Koç dahil bütün araçları kullanır.</p>
-      <a class="btn btn-primary" href="/app.html#account">Ücretsiz başla</a>
-    </div>
-    <ul class="checks">
-      <li>Görevler, odak sayacı ve konu takibi</li>
-      <li>Deneme analizi ve gelişim raporu</li>
-      <li>Yanlış defteri ve akıllı tekrar</li>
-      <li>Kişisel haftalık Akıllı Koç planı</li>
-      <li>Arkadaş ekleme ve ortak odak oturumu</li>
-      <li>Bulut yedeği ve cihazlar arası eşitleme</li>
-    </ul>
-  </div>
-</section>
 
 <section class="sec wrap faq" id="sss">
   <div class="sec-head">
-    <h2>Sık sorulanlar</h2>
+    <h2>Sorular</h2>
   </div>
   <div class="qa">
     <details>
-      <summary>ÖğrenciOS gerçekten ücretsiz mi?</summary>
-      <div class="ans"><p>Evet. Görev, odak, konu takibi, deneme analizi, tekrar ve gelişim merkezi ücretsiz. Akıllı Koç da giriş yapan herkes için ücretsiz.</p></div>
-    </details>
-    <details>
-      <summary>Kart bilgisi istiyor musunuz?</summary>
-      <div class="ans"><p>Hayır. Kart istemiyoruz, otomatik ödeme ya da deneme süresi yok.</p></div>
+      <summary>Ücretli mi?</summary>
+      <div class="ans"><p>Hayır, hepsi ücretsiz. Akıllı Koç dahil. Kart bilgisi de istenmiyor.</p></div>
     </details>
     <details>
       <summary>Telefondan kullanabilir miyim?</summary>
@@ -244,16 +196,10 @@
   </div>
 </section>
 
-<section class="sec wrap end">
-  <h2>Bugünkü rotan hazır olsun.</h2>
-  <p>Hedefine giden düzeni bugün kur.</p>
-  <div class="actions">
-    <a class="btn btn-primary" href="/app.html#account">Çalışma alanımı oluştur</a>
-    <a class="btn btn-ghost" href="/app.html#home">Hesapsız göz at</a>
-  </div>
+<section class="sec wrap end" aria-label="Paylaş">
+  <p class="end-note">Bir arkadaşın da YKS'ye mi hazırlanıyor? Bağlantıyı ona gönder. İkiniz de hesap açınca birbirinizi ekleyip aynı anda odak sayacı başlatabiliyorsunuz.</p>
 
   <div class="atlas-share share" data-share-url="https://lively-mode-0a2e.yks2026eke.workers.dev/" data-share-title="ÖğrenciOS — ücretsiz YKS çalışma araçları" aria-label="Arkadaşınla paylaş">
-    <p>YKS'ye hazırlanan bir arkadaşın mı var? Bağlantıyı gönder. Hesap açınca birbirinizi ekleyip birlikte odaklanabilirsiniz.</p>
     <div class="share-row">
       <input class="atlas-share-url" readonly value="https://lively-mode-0a2e.yks2026eke.workers.dev/" aria-label="Paylaşım bağlantısı">
       <button class="btn btn-ghost btn-sm" type="button" data-share-copy>Kopyala</button>
