@@ -45,7 +45,12 @@
   if (start) {
     const sync = () => {
       const running = /Duraklat/.test(start.textContent);
+      const was = body.dataset.timer === 'running';
       body.dataset.timer = running ? 'running' : 'idle';
+      if (running && !was && body.dataset.page === 'focus') {
+        const card = document.querySelector('#focus .timer-card');
+        if (card) card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      }
     };
     new MutationObserver(sync).observe(start, { childList: true, characterData: true, subtree: true });
     sync();

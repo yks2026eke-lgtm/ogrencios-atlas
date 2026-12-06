@@ -191,3 +191,49 @@
   // app.js state'i yüklesin diye bir kare bekle
   requestAnimationFrame(() => requestAnimationFrame(refresh));
 })();
+
+/* ================= Plan: hafta şeridi üstte, günlerde mini ilerleme ================= */
+(() => {
+  'use strict';
+  const page = document.getElementById('tasks');
+  const cal = document.getElementById('calendar');
+  if (!page || !cal) return;
+  const calCard = cal.closest('.card');
+  const title = page.querySelector('.page-title');
+  if (calCard && title) { calCard.classList.add('week-strip'); title.after(calCard); const h = calCard.querySelector('h2'); if (h) h.textContent = 'Bu hafta'; }
+  const deco = () => {
+    cal.querySelectorAll('.cal-day').forEach((d, i) => {
+      const b = d.querySelector('b'); if (!b) return;
+      const [done, all] = b.textContent.split('/').map(Number);
+      const p = all ? done / all : 0;
+      d.style.setProperty('--p', p);
+      d.classList.toggle('is-today', i === 0);
+      d.classList.toggle('is-full', all > 0 && done === all);
+      d.classList.toggle('is-empty', !all);
+    });
+  };
+  new MutationObserver(deco).observe(cal, { childList: true });
+  deco();
+})();
+
+/* ================= Koç: adım göstergesi ================= */
+(() => {
+  'use strict';
+  const page = document.getElementById('coach');
+  const grid = page && page.querySelector('.coach-grid');
+  if (!grid || page.querySelector('.coach-steps')) return;
+  const steps = document.createElement('ol');
+  steps.className = 'coach-steps';
+  steps.innerHTML = '<li><b>1</b><span>Hedefini ve süreni gir</span></li><li><b>2</b><span>Eksik konularını ekle</span></li><li><b>3</b><span>Planını oluştur ve görevlerine aktar</span></li>';
+  grid.before(steps);
+  const lis = [...steps.children];
+  const form = document.getElementById('coach-form');
+  const mark = n => lis.forEach((l, i) => { l.classList.toggle('on', i === n); l.classList.toggle('done', i < n); });
+  mark(0);
+  form && form.addEventListener('focusin', e => {
+    const id = e.target.id || '';
+    mark(/subject|topic/.test(id) ? 1 : /generate|replace/.test(id) ? 2 : 0);
+  });
+  const res = document.getElementById('coach-result');
+  res && new MutationObserver(() => { if (!res.hidden) lis.forEach(l => { l.classList.remove('on'); l.classList.add('done'); }); }).observe(res, { attributes: true, attributeFilter: ['hidden'] });
+})();

@@ -514,3 +514,71 @@ body[data-timer="running"] .rc{animation:blink 1s steps(2,start) infinite}
 #home.cc .atlas-intro .today-date{grid-area:d;margin:0}
 #home.cc .atlas-intro .cc-count{grid-area:c}
 @media(max-width:900px){#home.cc .atlas-intro{display:grid!important;grid-template-columns:1fr;grid-template-areas:"h" "d" "c"}#home.cc .atlas-intro h1{font-size:clamp(2.2rem,10vw,3rem)!important}}
+
+/* =====================================================================
+   Atlas 9 — Odak sahnesi, Plan, Koç, Arkadaşlar
+   ===================================================================== */
+/* ---------- Odak: tek büyük sahne ---------- */
+#focus .focus-grid{display:grid!important;grid-template-columns:1fr!important;gap:14px}
+#focus .timer-card{min-height:min(78vh,760px);display:flex!important;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(70% 60% at 50% 45%,rgba(212,242,140,.10),transparent 70%),var(--card)!important}
+#focus .timer-ring{width:min(100%,58vh,520px)!important}
+#focus .roll{font-size:clamp(72px,11vw,150px)!important}
+#focus #session-name{font-size:1rem!important;color:var(--muted)!important}
+#focus .actions .btn{min-width:170px;min-height:58px!important;font-size:16px!important}
+#focus .focus-grid>.stack{display:grid!important;grid-template-columns:1fr 1fr;gap:14px}
+#focus .focus-grid>.stack>.card{margin:0}
+#focus #timer-hint{opacity:.7}
+body[data-page="focus"][data-timer="running"] .topbar,body[data-page="focus"][data-timer="running"] .sidebar,body[data-page="focus"][data-timer="running"] .atlas-mobile-nav{opacity:.08!important;transition:opacity 1.2s}
+body[data-page="focus"][data-timer="running"] #focus .page-title,body[data-page="focus"][data-timer="running"] #focus .focus-grid>.stack,body[data-page="focus"][data-timer="running"] #focus #modes,body[data-page="focus"][data-timer="running"] #focus #timer-hint{opacity:0!important;transition:opacity 1s;pointer-events:none}
+body[data-page="focus"][data-timer="running"] #focus .timer-card{background:transparent!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none}
+@media(max-width:900px){#focus .focus-grid>.stack{grid-template-columns:1fr}#focus .timer-card{min-height:0}#focus .timer-ring{width:min(100%,82vw)!important}}
+
+/* ---------- Plan ---------- */
+#tasks{gap:14px}
+#task-form{display:grid!important;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,.7fr) auto;gap:10px;align-items:end}
+#task-form button{min-height:48px;padding-inline:22px!important;grid-column:auto!important;width:auto!important;margin:0!important}
+#task-form input{min-height:48px}
+#task-name{font-size:1.05rem!important}
+.week-strip h2{margin-bottom:12px}
+.week-strip .calendar{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.cal-day{position:relative;overflow:hidden;display:grid!important;gap:2px;padding:14px 12px 18px!important;text-align:left!important}
+.cal-day::after{content:"";position:absolute;left:12px;right:12px;bottom:9px;height:4px;border-radius:4px;
+  background:linear-gradient(90deg,var(--accent) calc(var(--p,0) * 100%),rgba(255,255,255,.08) 0)}
+.cal-day.is-today{border-color:var(--accent)!important;background:rgba(212,242,140,.10)!important}
+.cal-day.is-today small:first-child{color:var(--accent)!important;font-weight:700}
+.cal-day.is-full b{color:var(--accent)}
+.cal-day.is-empty{opacity:.55}
+.cal-day b{font-size:1.5rem!important;font-variant-numeric:tabular-nums}
+@media(max-width:900px){#task-form{grid-template-columns:1fr 1fr}#task-form label:first-child{grid-column:1/-1}#task-form button{grid-column:1/-1!important;width:100%!important}
+  .week-strip .calendar{grid-template-columns:repeat(7,minmax(64px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.cal-day{scroll-snap-align:start}}
+
+/* ---------- Koç ---------- */
+.coach-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;counter-reset:none}
+.coach-steps li{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-weight:600;transition:all .35s var(--ease)}
+.coach-steps b{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid currentColor;font-size:.9rem;transition:all .35s var(--ease)}
+.coach-steps li.on{color:var(--text);border-color:color-mix(in srgb,var(--accent) 60%,transparent);box-shadow:0 0 0 4px rgba(212,242,140,.06)}
+.coach-steps li.on b{background:var(--accent);border-color:var(--accent);color:#1b2715}
+.coach-steps li.done{color:var(--accent)}
+.coach-steps li.done b{background:rgba(212,242,140,.15)}
+@media(min-width:1100px){#coach .coach-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;align-items:start}#coach .coach-grid>article:last-child{position:sticky;top:90px}}
+@media(max-width:700px){.coach-steps{grid-template-columns:1fr}}
+/* zaman çizelgesi görünümlü plan satırları */
+#coach-days .row-item,#coach-preview .row-item{position:relative;margin-left:22px!important}
+#coach-days .row-item::before,#coach-preview .row-item::before{content:"";position:absolute;left:-17px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(212,242,140,.15)}
+#coach-days .rows,#coach-preview .rows{position:relative}
+#coach-days .rows::before,#coach-preview .rows::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--accent),rgba(212,242,140,.1))}
+#coach-result{border:1px solid rgba(212,242,140,.4)!important;box-shadow:0 0 0 6px rgba(212,242,140,.05),0 40px 80px -40px rgba(0,0,0,.8)!important}
+
+/* ---------- Arkadaşlar (giriş yapınca) ---------- */
+@media(min-width:1100px){
+  #friend-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+  #friend-content>#friend-add-panel,#friend-content>#study-hub{grid-column:1/-1}
+}
+#friend-board>*{border-radius:14px}
+.study-badges>*{transition:transform .3s var(--spring)}
+.study-badges>*:hover{transform:translateY(-3px) rotate(-2deg)}
+#focus .timer-ring{width:min(100%,50vh,460px)!important}
+#focus .timer-card{min-height:0!important;padding-block:clamp(24px,4vh,44px)!important}
+#focus .roll{font-size:clamp(64px,min(10vw,11vh),132px)!important}
+@media(max-width:900px){.week-strip .calendar{grid-template-columns:repeat(7,minmax(86px,1fr))}.cal-day small{white-space:nowrap}.cal-day b{font-size:1.3rem!important}}
