@@ -226,7 +226,7 @@ body:not(.light) .btn.secondary:hover{background:rgba(255,255,255,.09)!important
 #focus .timer-card{padding:clamp(24px,4vw,48px)!important;position:relative;overflow:hidden}
 #focus .timer-ring{width:min(100%,400px)!important;margin:34px auto!important;padding:0!important;background:none!important;position:relative}
 #focus .timer-ring::before{content:"";position:absolute;inset:0;border-radius:50%;
-  background:conic-gradient(from -90deg,var(--accent) var(--pct,0%),rgba(255,255,255,.07) 0);
+  background:conic-gradient(var(--accent) var(--pct,0%),rgba(255,255,255,.07) 0);
   -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));
   transition:filter .6s}
 #focus .timer-ring::after{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,rgba(212,242,140,.13),transparent 70%);opacity:.5;transition:opacity .8s}
@@ -356,3 +356,93 @@ body:not(.light) .sidebar nav a:not(.active):hover,body:not(.light) .atlas-more-
 .cal-day small,.chart span,.chart small,.date-chip,.metric small,.metric span{font-size:max(12px,1em)!important}
 footer,footer p{font-size:12.5px!important}
 .exam-line span{font-size:13px!important}
+
+/* =====================================================================
+   Atlas 8 — uygulama anları
+   ===================================================================== */
+/* ---------- Bugün paneli ---------- */
+.today-panel{display:grid;grid-template-columns:1.25fr 1fr 1fr 1.25fr;gap:12px}
+.tp-card{position:relative;border-radius:20px;padding:18px 20px;border:1px solid var(--line);background:var(--card);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:132px;overflow:hidden;
+  animation:a7card .7s var(--ease) both}
+.tp-card:nth-child(2){animation-delay:.06s}.tp-card:nth-child(3){animation-delay:.12s}.tp-card:nth-child(4){animation-delay:.18s}
+.tp-card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.3}
+.tp-card small{color:color-mix(in srgb,var(--muted) 75%,transparent);font-size:.78rem}
+.tp-card>b{font-size:clamp(2.4rem,4vw,3.4rem);font-weight:740;letter-spacing:-.06em;line-height:.9;font-variant-numeric:tabular-nums;font-variation-settings:"opsz" 40}
+.tp-count>b{color:var(--accent)}
+.tp-count::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(212,242,140,.18),transparent 70%)}
+.tp-ring{flex-direction:row;align-items:center;gap:16px}
+.tp-ring svg{width:92px;height:92px;flex:none;transform:rotate(-90deg)}
+.tp-ring circle{fill:none;stroke-width:10}
+.tr-bg{stroke:rgba(255,255,255,.07)}
+.tr-fg{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:calc(var(--p,0) * 1) 100;transition:stroke-dasharray 1.2s var(--ease);filter:drop-shadow(0 0 6px rgba(212,242,140,.5))}
+.tr-mid{position:absolute;left:20px;width:92px;display:grid;place-items:center;text-align:center;line-height:1}
+.tr-mid b{font-size:1.6rem;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.tr-mid small{font-size:.72rem}
+.tp-ring p{margin-left:auto;text-align:right}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:64px}
+.wk i{display:block;border-radius:7px;height:calc(14% + var(--h,0) * 86%);background:color-mix(in srgb,var(--accent) calc(18% + var(--h,0) * 82%),rgba(255,255,255,.05));
+  transform-origin:bottom;animation:wkUp .9s var(--ease) both}
+.wk i:nth-child(2){animation-delay:.04s}.wk i:nth-child(3){animation-delay:.08s}.wk i:nth-child(4){animation-delay:.12s}.wk i:nth-child(5){animation-delay:.16s}.wk i:nth-child(6){animation-delay:.2s}.wk i:nth-child(7){animation-delay:.24s}
+.wk i.now{outline:2px solid var(--accent);outline-offset:2px}
+@keyframes wkUp{from{transform:scaleY(0)}}
+body.light .tp-card{background:var(--card)}
+
+/* ---------- kayan rakamlı sayaç ---------- */
+.roll-src{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.roll{display:flex;align-items:center;justify-content:center;font-size:clamp(64px,9vw,112px);font-weight:700;letter-spacing:-.06em;line-height:1;font-variant-numeric:tabular-nums;font-variation-settings:"opsz" 40}
+.rd{display:inline-block;height:1em;overflow:hidden;width:.62em;text-align:center;
+  -webkit-mask:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.rs{display:flex;flex-direction:column;transition:transform .55s cubic-bezier(.65,0,.25,1)}
+.rs span{height:1em;display:block}
+.rc{display:inline-block;width:.32em;text-align:center;transform:translateY(-.04em)}
+body[data-timer="running"] .rc{animation:blink 1s steps(2,start) infinite}
+@keyframes blink{50%{opacity:.25}}
+@media(max-width:900px){.roll{font-size:clamp(56px,18vw,84px)}}
+
+/* ---------- kutlama ---------- */
+.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999}
+.win-toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9998;padding:14px 22px;border-radius:999px;
+  background:var(--accent);color:#1b2715;font-weight:700;box-shadow:0 20px 50px -20px rgba(212,242,140,.7);animation:winIn .5s var(--spring) both, winOut .4s ease 2.8s forwards}
+@keyframes winIn{from{opacity:0;transform:translate(-50%,20px) scale(.9)}}
+@keyframes winOut{to{opacity:0;transform:translate(-50%,10px)}}
+@media(min-width:901px){.win-toast{bottom:40px}}
+
+/* ---------- Koç: düşünme sahnesi ---------- */
+#coach-result{position:relative}
+#coach-result.is-thinking>:not(.think){opacity:0}
+#coach-result .think{display:none}
+#coach-result.is-thinking .think{display:grid;gap:14px;position:absolute;inset:0;place-content:center;padding:24px}
+.think p{margin:0;display:flex;align-items:center;gap:12px;font-size:1.05rem;font-weight:600;color:var(--muted);opacity:.35;transition:opacity .3s,color .3s}
+.think p::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid currentColor;flex:none}
+.think p.on{opacity:1;color:var(--text)}
+.think p.on::before{border-color:var(--accent);border-top-color:transparent;animation:spin .7s linear infinite}
+.think p.done{opacity:.9;color:var(--accent)}
+.think p.done::before{background:var(--accent);border-color:var(--accent);
+  -webkit-mask:radial-gradient(circle,#000 99%,transparent);box-shadow:inset 0 0 0 4px #1b2715}
+@keyframes spin{to{transform:rotate(360deg)}}
+#coach-result.is-revealed>*:not(.think){animation:a7card .6s var(--ease) both}
+#coach-result.is-revealed>*:nth-child(2){animation-delay:.06s}
+#coach-result.is-revealed>*:nth-child(3){animation-delay:.12s}
+#coach-result.is-revealed>*:nth-child(n+4){animation-delay:.18s}
+#coach-result .row-item{animation:inherit}
+
+/* ---------- Arkadaşlar: giriş kartı ---------- */
+#friend-guest{position:relative;overflow:hidden;min-height:260px;display:flex;flex-direction:column;justify-content:center;gap:12px;padding-right:min(46%,360px)!important}
+#friend-guest h2{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.035em;max-width:16ch}
+#friend-guest::before,#friend-guest::after{content:"";position:absolute;right:clamp(30px,8%,90px);top:50%;width:210px;height:210px;margin-top:-105px;border-radius:50%;border:1px dashed rgba(212,242,140,.25);animation:orbit 26s linear infinite}
+#friend-guest::after{width:130px;height:130px;margin-top:-65px;right:calc(clamp(30px,8%,90px) + 40px);border-style:solid;border-color:rgba(255,255,255,.06);
+  background:radial-gradient(circle at 50% 50%,var(--accent) 0 14px,transparent 15px),
+    radial-gradient(circle at 50% 9%,#9bdcc0 0 8px,transparent 9px),radial-gradient(circle at 91% 62%,#f2b36f 0 7px,transparent 8px),radial-gradient(circle at 14% 76%,#e4ffad 0 6px,transparent 7px);
+  animation-duration:14s;animation-direction:reverse}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@media(max-width:700px){#friend-guest{padding-right:22px!important;padding-top:200px!important}#friend-guest::before,#friend-guest::after{top:110px;right:50%;margin-right:-105px}#friend-guest::after{margin-right:-65px}}
+
+/* ---------- Plan: bugünün kartı ---------- */
+#tasks .cal-day:first-child{background:color-mix(in srgb,var(--accent) 12%,transparent)!important}
+
+@media(max-width:1100px){.today-panel{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.today-panel{gap:10px}.tp-card{min-height:118px;padding:16px}.tp-ring svg{width:76px;height:76px}.tr-mid{width:76px;left:16px}.tr-mid b{font-size:1.3rem}.tp-ring p{display:none}}
+@media(prefers-reduced-motion:reduce){.tp-card,.wk i,.win-toast{animation:none!important}#friend-guest::before,#friend-guest::after{animation:none}}
+
+#friend-guest .btn{align-self:flex-start;width:auto!important;padding-inline:28px!important}
