@@ -1,0 +1,6 @@
+Bu sitede kullanılan açık kaynak yazılımlar:
+
+- three.js — MIT Lisansı — https://github.com/mrdoob/three.js
+- GSAP (ScrollTrigger, SplitText) — GreenSock Standard No-Charge License — https://gsap.com/standard-license
+- Lenis — MIT Lisansı — https://github.com/darkroomengineering/lenis
+- DM Sans yazı tipi — SIL Open Font License 1.1 (fonts/OFL-DMSans.txt)
