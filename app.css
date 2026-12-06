@@ -333,7 +333,8 @@ body:not(.light) .cal-day{background:rgba(255,255,255,.035)!important;border:1px
 .sidebar nav a,.atlas-more-links a{border-radius:14px!important;position:relative}
 .sidebar nav a.active,.atlas-more-links a.active{background:var(--accent)!important;color:#1b2715!important;box-shadow:0 10px 24px -14px rgba(212,242,140,.8)}
 body:not(.light) .sidebar nav a:not(.active):hover,body:not(.light) .atlas-more-links a:not(.active):hover{background:rgba(255,255,255,.06)!important}
-.atlas-mobile-nav a.active{color:var(--accent)!important}
+.atlas-mobile-nav a.active{background:rgba(212,242,140,.14)!important;color:var(--accent)!important;box-shadow:none!important}
+.atlas-mobile-nav a.active svg,.atlas-mobile-nav a.active span{color:var(--accent)!important;stroke:currentColor}
 
 /* bildirim */
 .toast,#toast{border-radius:14px!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:a7card .35s var(--spring)}
