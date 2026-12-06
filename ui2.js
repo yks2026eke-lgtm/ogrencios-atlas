@@ -29,19 +29,36 @@
     const h1 = intro.querySelector('h1');
     const hr = new Date().getHours();
     if (h1) h1.textContent = hr < 5 ? 'İyi geceler' : hr < 12 ? 'Günaydın' : hr < 18 ? 'İyi günler' : 'İyi akşamlar';
-    panel = document.createElement('section');
-    panel.className = 'today-panel';
-    panel.setAttribute('aria-label', 'Bugünün özeti');
-    panel.innerHTML = `
-      <div class="tp-card tp-ring">
-        <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr-bg" cx="60" cy="60" r="52"/><circle class="tr-fg" cx="60" cy="60" r="52" pathLength="100"/></svg>
-        <div class="tr-mid"><b data-k="min">0</b><small>/ <span data-k="goal">90</span> dk</small></div>
-        <p>Bugünkü odak</p>
-      </div>
-      <div class="tp-card tp-count"><b data-k="days">0</b><p>gün kaldı<br><small data-k="exam">TYT'ye</small></p></div>
+    // komuta merkezi: sayaç ortada, görevler solda, seri ve hafta sağda
+    home.classList.add('cc');
+    const count = document.createElement('div');
+    count.className = 'cc-count';
+    count.innerHTML = '<b data-k="days">0</b><p>gün kaldı<br><small data-k="exam">TYT\'ye</small></p>';
+    intro.append(count);
+    const core = document.createElement('section');
+    core.className = 'cc-core card';
+    core.setAttribute('aria-label', 'Bugünkü odak');
+    core.innerHTML = `
+      <div class="cc-ring">
+        <svg viewBox="0 0 220 220" aria-hidden="true"><defs><linearGradient id="ccg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9ffb8"/><stop offset="1" stop-color="#b8de62"/></linearGradient></defs>
+          <circle class="tr-bg" cx="110" cy="110" r="96"/><circle class="tr-fg" cx="110" cy="110" r="96" pathLength="100"/>
+          <g class="ticks">${Array.from({ length: 60 }, (_, i) => `<line x1="110" y1="6" x2="110" y2="${i % 5 ? 11 : 15}" transform="rotate(${i * 6} 110 110)"/>`).join('')}</g></svg>
+        <div class="cc-mid"><b data-k="min">0</b><small>/ <span data-k="goal">90</span> dk bugün</small></div>
+      </div>`;
+    const hero = home.querySelector('.atlas-hero');
+    const note = document.getElementById('simple-hero-note'), btn = document.getElementById('today-action');
+    if (note) core.append(note);
+    if (btn) core.append(btn);
+    if (hero) hero.closest('.atlas-home-top').hidden = true;
+    const side = document.createElement('section');
+    side.className = 'cc-side';
+    side.innerHTML = `
       <div class="tp-card tp-streak"><b data-k="streak">0</b><p>günlük seri<br><small>her gün biraz</small></p></div>
       <div class="tp-card tp-week"><div class="wk" data-k="week"></div><p>Son 7 gün</p></div>`;
-    intro.after(panel);
+    const tasks = home.querySelector('.today-card');
+    intro.after(core); core.after(side);
+    if (tasks) core.before(tasks);
+    panel = home;
   }
   const K = k => panel && panel.querySelector(`[data-k="${k}"]`);
 
@@ -52,7 +69,7 @@
     const goal = s.settings?.goalMin || 90;
     countTo(K('min'), min);
     K('goal').textContent = goal;
-    panel.querySelector('.tr-fg').style.setProperty('--p', Math.min(100, Math.round(min / goal * 100)));
+    home.querySelector('.cc-ring .tr-fg').style.setProperty('--p', Math.min(100, Math.round(min / goal * 100)));
     // sınav geri sayımı
     const target = s.settings?.goalDate || TYT;
     const days = Math.max(0, Math.ceil((new Date(target + 'T10:00:00') - new Date()) / 864e5));

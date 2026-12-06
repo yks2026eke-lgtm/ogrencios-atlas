@@ -446,3 +446,71 @@ body[data-timer="running"] .rc{animation:blink 1s steps(2,start) infinite}
 @media(prefers-reduced-motion:reduce){.tp-card,.wk i,.win-toast{animation:none!important}#friend-guest::before,#friend-guest::after{animation:none}}
 
 #friend-guest .btn{align-self:flex-start;width:auto!important;padding-inline:28px!important}
+
+/* =====================================================================
+   Atlas 9 — Komuta merkezi (Bugün) + yüzen dock
+   ===================================================================== */
+#home.cc .atlas-intro{flex-direction:row!important;align-items:flex-end!important;justify-content:space-between}
+.cc-count{display:flex;align-items:flex-end;gap:12px;text-align:right}
+.cc-count b{font-size:clamp(3rem,6vw,5.4rem);font-weight:760;letter-spacing:-.06em;line-height:.85;color:var(--accent);font-variant-numeric:tabular-nums;font-variation-settings:"opsz" 40;
+  text-shadow:0 0 40px rgba(212,242,140,.35)}
+.cc-count p{margin:0 0 6px;color:var(--muted);font-size:.95rem;line-height:1.25;text-align:left}
+.cc-count small{color:color-mix(in srgb,var(--muted) 75%,transparent);font-size:.78rem}
+
+.cc-core{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:28px 24px!important;position:relative;overflow:hidden}
+.cc-core::before{content:"";position:absolute;inset:auto -20% -40% -20%;height:70%;background:radial-gradient(closest-side,rgba(212,242,140,.16),transparent);pointer-events:none}
+.cc-ring{position:relative;width:min(100%,280px);aspect-ratio:1}
+.cc-ring svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.cc-ring circle{fill:none;stroke-width:12}
+.cc-ring .tr-fg{stroke:url(#ccg);filter:drop-shadow(0 0 10px rgba(212,242,140,.55))}
+.cc-ring .ticks line{stroke:rgba(255,255,255,.14);stroke-width:1.5}
+.cc-mid{position:absolute;inset:0;display:grid;place-content:center;gap:4px}
+.cc-mid b{font-size:clamp(3.4rem,6vw,4.6rem);font-weight:740;letter-spacing:-.06em;line-height:.9;font-variant-numeric:tabular-nums;font-variation-settings:"opsz" 40}
+.cc-mid small{color:var(--muted);font-size:.85rem}
+.cc-core #simple-hero-note{margin:0;color:var(--muted);max-width:32ch;position:relative}
+.cc-core #today-action{width:min(100%,320px)!important;max-width:none!important;min-height:56px!important;background:var(--accent)!important;color:#1b2715!important;font-size:16px!important;position:relative;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 18px 40px -16px rgba(212,242,140,.75)!important}
+.cc-core #today-action::after{content:"";position:absolute;inset:-6px;border-radius:16px;border:1px solid rgba(212,242,140,.4);animation:ccPulse 2.6s ease-out infinite;pointer-events:none}
+@keyframes ccPulse{0%{opacity:.9;transform:scale(.96)}100%{opacity:0;transform:scale(1.08)}}
+.cc-side{display:grid;gap:12px;align-content:stretch}
+.cc-side .tp-card{min-height:0}
+
+@media(min-width:1100px){
+  #home.cc{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"intro intro intro" "tasks core side" "quick quick quick" "banner banner banner" "adv adv adv";align-items:stretch}
+  #home.cc>.atlas-intro{grid-area:intro}
+  #home.cc>.today-card{grid-area:tasks;margin:0}
+  #home.cc>.cc-core{grid-area:core}
+  #home.cc>.cc-side{grid-area:side}
+  #home.cc>.quick-paths{grid-area:quick}
+  #home.cc>.start-banner{grid-area:banner}
+  #home.cc>.home-advanced{grid-area:adv}
+  #home.cc>.atlas-home-top{display:none}
+  #home.cc .today-card #home-tasks{max-height:330px;overflow:auto;scrollbar-width:thin}
+}
+@media(max-width:1099px){
+  #home.cc>.cc-core{order:1}#home.cc>.atlas-intro{order:0}#home.cc>.today-card{order:2}#home.cc>.cc-side{order:3;grid-template-columns:1fr 1.4fr}
+  #home.cc>.quick-paths{order:4}#home.cc>.start-banner{order:5}#home.cc>.home-advanced{order:6}
+}
+@media(max-width:560px){
+  #home.cc .atlas-intro{flex-direction:column!important;align-items:flex-start!important}
+  .cc-count{text-align:left}
+  .cc-ring{width:min(78vw,240px)}
+}
+
+/* ---------- yüzen dock ---------- */
+@media(min-width:901px){
+  body:not(.light) .sidebar{margin:14px 0 14px 14px;height:calc(100vh - 28px)!important;top:14px!important;border:1px solid var(--line)!important;border-radius:26px;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05)}
+}
+@media(max-width:900px){
+  .atlas-mobile-nav{left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;width:auto!important;border-radius:24px!important;border:1px solid var(--line)!important;
+    padding:6px!important;box-shadow:0 20px 50px -20px rgba(0,0,0,.9)}
+  .atlas-mobile-nav a{border-radius:18px!important}
+  main{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
+}
+#home.cc #today-action{background:var(--accent)!important;color:#1b2715!important;width:min(100%,320px)!important}
+#home.cc .atlas-intro{display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"h c" "d c";align-items:end;gap:4px 24px}
+#home.cc .atlas-intro h1{grid-area:h}
+#home.cc .atlas-intro .today-date{grid-area:d;margin:0}
+#home.cc .atlas-intro .cc-count{grid-area:c}
+@media(max-width:900px){#home.cc .atlas-intro{display:grid!important;grid-template-columns:1fr;grid-template-areas:"h" "d" "c"}#home.cc .atlas-intro h1{font-size:clamp(2.2rem,10vw,3rem)!important}}
