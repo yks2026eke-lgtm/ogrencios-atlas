@@ -1,6 +1,6 @@
 {
   // Cloudflare Workers statik site ayarı. Ad, mevcut Worker ile aynı olmalı.
-  "name": "lively-mode-0a2e",
+  "name": "www",
   "compatibility_date": "2026-11-16",
   "assets": {
     "directory": "./",
