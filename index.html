@@ -15,8 +15,9 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/dmsans.woff" as="font" type="font/woff" crossorigin>
 <script src="/landing.js?v=43"></script>
-<link rel="stylesheet" href="/home.css?v=61">
+<link rel="stylesheet" href="/home.css?v=62">
 <script defer src="/home.js?v=61"></script>
+<script defer src="/story.js?v=62"></script>
 <script defer src="/growth.js?v=45"></script>
 </head>
 <body>
@@ -29,6 +30,7 @@
       <span class="brand-name">Öğrenci<b>OS</b> <small>Atlas</small></span>
     </a>
     <nav aria-label="Sayfa menüsü">
+      <a href="#hikaye">Nasıl çalışır</a>
       <a href="#ozellikler">Özellikler</a>
       <a href="#araclar">Ücretsiz araçlar</a>
       <a href="#sss">SSS</a>
@@ -79,6 +81,54 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="story" id="hikaye" aria-label="ÖğrenciOS nasıl çalışır">
+  <div class="stage">
+    <div class="stage-word" aria-hidden="true"><span>deneme</span><span>plan</span><span>gelişim</span></div>
+    <div class="wrap stage-in">
+      <ol class="beats">
+        <li class="beat is-on">
+          <span class="beat-n">1</span>
+          <h2>Deneme çözdün mü? Cevaplarını gir.</h2>
+          <p>Doğru, yanlış ve boşlarını ders ders kaydediyorsun. Netin o an hesaplanıyor, yanlış yaptığın konular not ediliyor.</p>
+        </li>
+        <li class="beat">
+          <span class="beat-n">2</span>
+          <h2>Haftanın planı kendiliğinden çıksın.</h2>
+          <p>Takıldığın konular, günlük süreni aşmadan haftanın günlerine dağıtılıyor. Bir gün aksarsa iş sonraki güne kayıyor.</p>
+        </li>
+        <li class="beat">
+          <span class="beat-n">3</span>
+          <h2>Neti haftadan haftaya izle.</h2>
+          <p>Her deneme grafiğe ekleniyor. Hangi dersin yükseldiği, hangisinin yerinde saydığı bir bakışta görünüyor.</p>
+        </li>
+      </ol>
+      <div class="scene" aria-hidden="true">
+        <div class="glow"></div>
+        <div class="card3d" id="card3d">
+          <div class="face front">
+            <div class="f-sheet">
+              <div class="f-head"><b>Deneme 8</b><small>TYT Matematik</small></div>
+              <div class="f-grid" id="f-grid"></div>
+              <div class="f-foot"><span>Net</span><b id="f-net">0</b></div>
+            </div>
+            <div class="f-chart">
+              <div class="f-head"><b>TYT Matematik</b><small>son 8 deneme</small></div>
+              <div class="bars" id="bars"></div>
+              <div class="f-foot"><span>Bu ay</span><b class="up">+6,5 net</b></div>
+            </div>
+          </div>
+          <div class="face back">
+            <div class="f-head"><b>Bu haftanın planı</b><small>günde 2 saat</small></div>
+            <ul class="plan" id="plan"></ul>
+          </div>
+        </div>
+        <div class="floor"></div>
+      </div>
+    </div>
+    <div class="stage-progress" aria-hidden="true"><i id="stage-bar"></i></div>
   </div>
 </section>
 
