@@ -354,3 +354,27 @@ p{color:var(--muted);text-wrap:pretty}
   .beat{grid-area:auto;opacity:1;transform:none}
   .stage-word,.stage-progress{display:none}
 }
+
+/* ---------- sinematik katman (tanıtım) ---------- */
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:radial-gradient(42vmax 42vmax at var(--mx,75%) var(--my,18%),rgba(212,242,140,.09),transparent 62%),
+             radial-gradient(60vmax 50vmax at 0% 100%,rgba(110,150,80,.08),transparent 60%),var(--bg)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body{background:transparent}
+.hero{min-height:calc(100svh - 72px)}
+.hero h1{font-size:clamp(2.6rem,5.4vw,5.2rem);letter-spacing:-.055em;line-height:.96;font-variation-settings:"opsz" 40}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em;white-space:nowrap}
+.hero h1{max-width:none!important}
+.hero h1 .ln:nth-child(4)>span{animation-delay:.24s}
+.hero h1 .ln>span{display:inline-block;animation:lnUp 1s var(--ease) both}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.08s}
+.hero h1 .ln:nth-child(3)>span{animation-delay:.16s}
+@keyframes lnUp{from{transform:translateY(105%)}}
+.hero-copy>h1{animation:none}
+.sheet-wrap{perspective:1200px}
+.sheet{transform:rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transition:transform .5s var(--ease);will-change:transform;
+  box-shadow:0 60px 120px -50px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.02),inset 0 1px 0 rgba(255,255,255,.05)}
+.sheet-wrap::after{content:"";display:block;height:30px;margin:-6px auto 0;width:70%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent)}
+@media (max-width:1040px){.hero{min-height:0}}
+@media (prefers-reduced-motion:reduce){.hero h1 .ln>span{animation:none}.sheet{transform:none!important}}

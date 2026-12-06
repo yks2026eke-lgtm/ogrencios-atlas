@@ -169,3 +169,27 @@
     addEventListener('resize', init);
   }
 })();
+
+/* imleç ışığı ve optik formun eğimi */
+(() => {
+  'use strict';
+  if (!matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const root = document.documentElement, sheet = document.getElementById('sheet');
+  let raf = 0, ex = 0, ey = 0;
+  addEventListener('pointermove', e => {
+    ex = e.clientX; ey = e.clientY;
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      root.style.setProperty('--mx', (ex / innerWidth * 100).toFixed(1) + '%');
+      root.style.setProperty('--my', (ey / innerHeight * 100).toFixed(1) + '%');
+      if (sheet) {
+        const r = sheet.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        const dx = (ex - (r.left + r.width / 2)) / innerWidth, dy = (ey - (r.top + r.height / 2)) / innerHeight;
+        sheet.style.setProperty('--ty', (dx * 10).toFixed(2) + 'deg');
+        sheet.style.setProperty('--tx', (-dy * 8).toFixed(2) + 'deg');
+      }
+    });
+  }, { passive: true });
+})();
