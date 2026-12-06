@@ -186,7 +186,7 @@ body:not(.light) .card{background:var(--card);border:1px solid var(--line);
 body:not(.light) .sidebar{background:var(--side)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-right:1px solid var(--line)!important}
 body:not(.light) .topbar{background:rgba(17,21,17,.55)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)!important}
 body:not(.light) .atlas-mobile-nav{background:rgba(17,21,17,.8)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line)!important}
-body:not(.light) input,body:not(.light) select,body:not(.light) textarea{background:rgba(0,0,0,.22)!important;border-color:var(--line)!important}
+body:not(.light) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),body:not(.light) select,body:not(.light) textarea{background:rgba(0,0,0,.22)!important;border-color:var(--line)!important}
 
 /* kartlar ekrana girerken */
 .card.is-in{animation:a7card .6s var(--ease) both}
@@ -265,3 +265,78 @@ body[data-page="focus"][data-timer="running"]::before{background:radial-gradient
 #home .atlas-intro{flex-direction:column;align-items:flex-start;gap:6px}
 /* hash ile açılan sayfa üst çubuğun altında kalmasın */
 .page{scroll-margin-top:100vh}
+
+/* =====================================================================
+   Atlas 7.1 — uygulama ayrıntıları
+   ===================================================================== */
+/* satırlar */
+.row-item{border-radius:14px!important;transition:background-color .25s var(--ease),border-color .25s var(--ease),opacity .3s}
+body:not(.light) .row-item{background:rgba(255,255,255,.035)!important;border:1px solid var(--line)!important}
+body:not(.light) .row-item:hover{background:rgba(255,255,255,.06)!important}
+.row-item.done{opacity:1!important}
+.row-item.done .row-main,.row-item.done .row-actions{opacity:.55}
+.row-item.done strong{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--accent) 70%,transparent);text-decoration-thickness:2px}
+.row-actions button,.row-actions .remove{border-radius:10px;transition:background-color .2s,color .2s,transform .15s var(--ease)}
+.row-actions button:active{transform:scale(.92)}
+
+/* özel onay kutusu */
+.row-item input[type="checkbox"],.friend-check input[type="checkbox"]{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:0;border-radius:8px;
+  border:1.6px solid color-mix(in srgb,var(--text) 32%,transparent);background:transparent;display:grid;place-items:center;cursor:pointer;
+  transition:background-color .22s var(--ease),border-color .22s var(--ease),transform .2s var(--spring)}
+.row-item input[type="checkbox"]::after,.friend-check input[type="checkbox"]::after{content:"";width:10px;height:5px;border:solid #1b2715;border-width:0 0 2.4px 2.4px;transform:translateY(-1px) rotate(-45deg) scale(0);transition:transform .28s var(--spring)}
+.row-item input[type="checkbox"]:checked,.friend-check input[type="checkbox"]:checked{background:var(--accent)!important;border-color:var(--accent)!important}
+.row-item input[type="checkbox"]:checked::after,.friend-check input[type="checkbox"]:checked::after{transform:translateY(-1px) rotate(-45deg) scale(1)}
+.row-item input[type="checkbox"]:hover{border-color:var(--accent)}
+.row-item input[type="checkbox"]:active{transform:scale(.88)}
+/* az önce tamamlanan görev */
+.row-item.just-done{animation:a7done .7s var(--ease)}
+.row-item.just-done input[type="checkbox"]{animation:a7tick .5s var(--spring)}
+@keyframes a7done{0%{background:rgba(212,242,140,.22)}100%{}}
+@keyframes a7tick{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+/* ilerleme */
+.progress{height:8px!important;border-radius:99px!important;background:rgba(255,255,255,.07)!important;overflow:hidden}
+.progress i{border-radius:99px!important;background:linear-gradient(90deg,#b7dd6a,var(--accent))!important;box-shadow:0 0 18px rgba(212,242,140,.45)}
+
+/* metrik kutuları */
+.metric{border-radius:16px!important;transition:border-color .25s var(--ease)}
+body:not(.light) .metric{background:rgba(255,255,255,.035)!important;border:1px solid var(--line)!important}
+.metric strong{font-size:clamp(1.8rem,2.6vw,2.4rem)!important;letter-spacing:-.04em!important;font-weight:700!important;font-variant-numeric:tabular-nums}
+.metric-icon{color:var(--accent)!important}
+
+/* boş durumlar */
+.empty{border:1px dashed color-mix(in srgb,var(--text) 16%,transparent)!important;background:transparent!important;border-radius:14px!important;color:var(--muted)!important;padding:22px!important;text-align:center}
+
+/* takvim şeridi (Planım) */
+.cal-day{border-radius:14px!important;transition:border-color .25s,transform .25s var(--ease)}
+body:not(.light) .cal-day{background:rgba(255,255,255,.035)!important;border:1px solid var(--line)!important}
+.cal-day:first-child{border-color:color-mix(in srgb,var(--accent) 55%,transparent)!important}
+.cal-day b{font-size:1.4rem;letter-spacing:-.03em}
+
+/* deneme formu */
+.exam-table{border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.exam-line{align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}
+.exam-line:last-child{border-bottom:0}
+.exam-line.table-head{color:var(--muted);font-size:.8rem;font-weight:600;background:rgba(255,255,255,.03)}
+.exam-line input{text-align:center;font-variant-numeric:tabular-nums;font-weight:600}
+.exam-line input.correct:focus{border-color:var(--accent)!important}
+.exam-line input.wrong:focus{border-color:#f2b36f!important;box-shadow:0 0 0 3px rgba(242,179,111,.18)!important}
+.exam-line .net{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;font-size:1.05rem}
+#exam-net{font-size:2rem;letter-spacing:-.04em;font-variant-numeric:tabular-nums;display:inline-block;transition:transform .25s var(--spring)}
+#exam-net.bump{transform:scale(1.15)}
+
+/* grafikler */
+.chart svg polyline,.chart svg path{filter:drop-shadow(0 0 6px rgba(212,242,140,.35))}
+.chart svg circle{transition:r .2s}
+.chart svg circle:hover{r:6}
+
+/* yan menü: aktif öğe */
+.sidebar nav a,.atlas-more-links a{border-radius:14px!important;position:relative}
+.sidebar nav a.active,.atlas-more-links a.active{background:var(--accent)!important;color:#1b2715!important;box-shadow:0 10px 24px -14px rgba(212,242,140,.8)}
+body:not(.light) .sidebar nav a:not(.active):hover,body:not(.light) .atlas-more-links a:not(.active):hover{background:rgba(255,255,255,.06)!important}
+.atlas-mobile-nav a.active{color:var(--accent)!important}
+
+/* bildirim */
+.toast,#toast{border-radius:14px!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:a7card .35s var(--spring)}
+
+/* seçim çipleri */
+.chips button{border-radius:999px!important;transition:background-color .25s var(--ease),color .25s,border-color .25s}

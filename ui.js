@@ -63,3 +63,33 @@
     document.querySelectorAll('.card').forEach(c => c.classList.add('is-in'));
   }
 })();
+
+/* görev tamamlanınca o satır kısa bir kutlama yapsın */
+(() => {
+  'use strict';
+  document.addEventListener('change', e => {
+    const cb = e.target;
+    if (!(cb instanceof HTMLInputElement) || cb.type !== 'checkbox' || !cb.checked || !cb.closest('.row-item')) return;
+    const label = cb.getAttribute('aria-label');
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      document.querySelectorAll('.row-item input[type="checkbox"]').forEach(x => {
+        if (x.getAttribute('aria-label') === label && x.checked) {
+          const r = x.closest('.row-item');
+          r.classList.remove('just-done'); void r.offsetWidth; r.classList.add('just-done');
+        }
+      });
+    }));
+  }, true);
+
+  /* deneme toplam neti değişince hafifçe zıplasın */
+  const net = document.getElementById('exam-net');
+  if (net) {
+    let last = net.textContent;
+    new MutationObserver(() => {
+      if (net.textContent === last) return;
+      last = net.textContent;
+      net.classList.add('bump');
+      setTimeout(() => net.classList.remove('bump'), 180);
+    }).observe(net, { childList: true, characterData: true, subtree: true });
+  }
+})();
