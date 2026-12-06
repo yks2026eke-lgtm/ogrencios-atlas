@@ -11,7 +11,7 @@ const day=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth
 const snapshot=()=>data.snapshot();
 const net=p=>p.c-p.w/4;
 function current(){return auth.status()}
-function message(s){$('coach-access').textContent=s; if(!current().signed){const a=make('a','text-link',' Giriş yap →');a.href='#account';$('coach-access').append(a)}}
+function message(s){$('coach-access').textContent=s; if(!current().signed){const a=make('a','text-link',' Giriş yap');a.href='#account';$('coach-access').append(a)}}
 function access(){const a=current();if(!a.ready){message('Hesabın kontrol ediliyor.');}else if(!a.signed){message('Ücretsiz kişisel koç için hesabına giriş yap. Örnek planı aşağıda görebilirsin.');}else{message('Akıllı Koç ücretsiz. Kişisel planını oluşturabilirsin.');}$('coach-badge').textContent='Ücretsiz';$('coach-generate').disabled=busy||!a.active;$('coach-import').hidden=!plan||!a.active;}
 function row(title,desc){const r=make('div','row-item'),m=make('div','row-main');m.append(make('strong','',title),make('small','',desc));r.append(m);return r}
 function examContext(s){const f=$('coach-field').value,kinds=['TYT',fields[f]],targets=[Number($('coach-tyt').value)/120,Number($('coach-ayt').value)/80];return kinds.map((kind,i)=>({kind,target:targets[i],exams:s.exams.filter(e=>e.type===kind&&e.date<=day()).slice().sort((a,b)=>a.date.localeCompare(b.date)).slice(-3)}));}
