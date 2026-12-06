@@ -263,3 +263,5 @@ body[data-page="focus"][data-timer="running"]::before{background:radial-gradient
   body[data-timer="running"] #focus .timer-ring::after{animation:none!important}
 }
 #home .atlas-intro{flex-direction:column;align-items:flex-start;gap:6px}
+/* hash ile açılan sayfa üst çubuğun altında kalmasın */
+.page{scroll-margin-top:100vh}
